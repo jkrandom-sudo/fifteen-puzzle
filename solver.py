@@ -8,7 +8,7 @@ import heapq
 from typing import List, Optional, Tuple
 
 from board import (
-    DIRECTIONS, apply_move, find_blank, goal_grid, is_solved,
+    DIRECTIONS, apply_move, find_blank, goal_grid, is_solvable, is_solved,
 )
 
 
@@ -37,6 +37,8 @@ def solve(grid: List[List[int]], max_expansions: int = 200_000) -> Optional[List
     """
     if is_solved(grid):
         return []
+    if not is_solvable(grid):
+        return None
     start_key = _grid_key(grid)
     h0 = manhattan(grid)
     counter = 0

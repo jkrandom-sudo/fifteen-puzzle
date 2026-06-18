@@ -29,6 +29,11 @@ class SolveTest(unittest.TestCase):
             cur = apply_move(cur, d)
         self.assertTrue(is_solved(cur))
 
+    def test_unsolvable_returns_none_without_searching(self):
+        g = goal_grid(3)
+        g[2][0], g[2][1] = g[2][1], g[2][0]
+        self.assertIsNone(solve(g, max_expansions=0))
+
     def test_random_3x3_solvable(self):
         rng = random.Random(0)
         for _ in range(5):
